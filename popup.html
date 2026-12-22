@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 span { font-size: 20px; }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #333;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-label { font-size: 13px; }
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 22px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #444;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    input:checked + .slider { background: #00d400; }
+    input:checked + .slider::before { transform: translateX(20px); }
+    .legend {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #999;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1><span>⏭</span> Sponsor Skipper</h1>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Aktif</span>
+    <label class="switch">
+      <input type="checkbox" id="enabled" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:#00d400"></span> Sponsor</div>
+    <div class="legend-item"><span class="dot" style="background:#ffff00"></span> Tanıtım</div>
+    <div class="legend-item"><span class="dot" style="background:#cc00ff"></span> Etkileşim (Beğen/Abone ol)</div>
+    <div class="legend-item"><span class="dot" style="background:#00ffff"></span> Giriş</div>
+    <div class="legend-item"><span class="dot" style="background:#0202ed"></span> Bitiş</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
